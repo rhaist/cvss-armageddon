@@ -392,6 +392,7 @@ html,body{margin:0;background:#050505;color:#e9f2dd}
     <div class="cva-ctl">
       <select class="dash-select" id="cva-sort" aria-label="Rank by">
         <option value="blast">Rank: blast radius</option>
+        <option value="reliable">Rank: blast × exploitation</option>
         <option value="score">Rank: worst score</option>
       </select>
       <input type="search" id="cva-q" placeholder="grep the apocalypse… (vendor, product, CWE, text)" aria-label="Search critical CVEs">
@@ -408,7 +409,7 @@ html,body{margin:0;background:#050505;color:#e9f2dd}
     <p>Source: the CVE List V5 (CVEProject/cvelistV5 on GitHub). Included are records first published in the chosen window of UTC days (the last 14 at most), up to the snapshot time shown at the top. The last day was still going at snapshot time, so its late hours are empty, not quiet. Drupal is missing on purpose: it rates advisories on its own 25-point scale, and the CVE records for this month's Drupal advisories (such as CVE-2026-126725) had not been published to the CVE List at snapshot time.</p>
     <p>Score: the highest CVSS base score in each record, from the CNA or from CISA's ADP enrichment. The list mixes CVSS 3.1 and 4.0, which are different scales, so a 9.3 in 4.0 and a 9.3 in 3.1 don't mean the same thing. <span data-draw="unscored">—</span> of the records in this window had no score at all yet; NVD scoring usually lags, so some of those may turn critical later.</p>
     <p>Blast radius: a tier per product from 1 (under ~1k deployments) to 5 (millions), set from public install or internet-exposure counts where they exist (W3Techs, Censys, Shodan, watchTowr, BuiltWith, WordPress.org, ecosyste.ms), an order-of-magnitude judgement for well-known products, and no tier at all for the long tail. It measures how many systems might run the product, not how many are vulnerable: many of these bugs need a specific configuration, and internet-exposure counts undercount internal installs.</p>
-    <p>Not a measure of exploitation. Check CISA KEV and the vendor advisory before you wake anyone up.</p>
+    <p>Exploitation: from CISA's ADP enrichment in the CVE record. <i>Exploited</i> means the CVE is on CISA's KEV list or SSVC says exploitation is active; <i>public PoC</i> means SSVC "poc"; <i>automatable</i> means SSVC says an attacker can reliably automate it; anything else, including records CISA hasn't enriched yet, counts as no evidence. The "blast × exploitation" ranking follows impact ≈ exploitation reliability × deployments: tiers are powers of ten, so each exploitation step adds as much as one tier. Unrated products stay at the bottom. Missing evidence is not proof of safety: a bug with no public exploit today can get a reliable one tomorrow. Check the vendor advisory before you wake anyone up.</p>
   </details>
 
   <div class="cva-geo-only" id="footer98">
@@ -440,6 +441,9 @@ html,body{margin:0;background:#050505;color:#e9f2dd}
 </div>
 
 <script>
+// Exploitation reliability from CISA's ADP enrichment; one step weighs like one blast tier (×10).
+window.EXPLOIT_REL = { active: 3, poc: 2, automatable: 1 };
+window.EXPLOIT_LABEL = { 3: 'EXPLOITED', 2: 'PUBLIC POC', 1: 'AUTOMATABLE', 0: 'NO EVIDENCE' };
 dash.calc('crit_win', {
   inputs: ['critical'],
   fn: (critical) => {
@@ -519,7 +523,8 @@ dash.calc('ranked', {
           name: b.name || group, group, vendor: cves[0].vendor, product: cves[0].product,
           tier: Number(b.tier) || 0, label: b.label || '', reach: b.reach || 'Not rated yet: no install-base estimate', basis: b.basis || '', source: b.source || '',
           confidence: Number(b.tier) ? (b.confidence || 'estimated') : (b.label ? 'cloud' : 'not rated'), cves: cves.length,
-          worst: d3.max(cves, (d) => d.score), noauth: cves.filter((d) => d.privileges === 'None').length
+          worst: d3.max(cves, (d) => d.score), noauth: cves.filter((d) => d.privileges === 'None').length,
+          rel: d3.max(cves, (d) => EXPLOIT_REL[d.exploit] || 0)
         };
       })
       .sort((a, b) => b.tier - a.tier || b.worst - a.worst || b.cves - a.cves || d3.ascending(a.name, b.name))
@@ -862,6 +867,8 @@ dash.draw('cards', (el) => {
   const byKey = d3.group(matching, (d) => d.group);
   let prods = r.data.filter((p) => byKey.has(p.group));
   if (window.cvaState.sort === 'score') prods = prods.slice().sort((a, b) => b.worst - a.worst || b.tier - a.tier || b.cves - a.cves);
+  // impact ≈ reliability × deployments; tiers are log10 of deployments, so the product becomes a sum. Unrated stay at the bottom.
+  if (window.cvaState.sort === 'reliable') prods = prods.slice().sort((a, b) => (b.tier > 0) - (a.tier > 0) || (b.tier + b.rel) - (a.tier + a.rel) || b.tier - a.tier || b.worst - a.worst || b.cves - a.cves);
   const LIMIT = window.matchMedia && window.matchMedia('(max-width: 640px)').matches ? 12 : 30;
   document.querySelectorAll('#more-row').forEach((m) => { m.hidden = window.cvaState.all || prods.length <= LIMIT; });
   if (!window.cvaState.all) prods = prods.slice(0, LIMIT);
@@ -892,7 +899,7 @@ dash.draw('cards', (el) => {
     if (p.source) { const a = mk('a', '', 'Source'); a.href = p.source; a.target = '_blank'; a.rel = 'noopener'; basis.append(a); }
     const stats = mk('div', 'cva-pstats');
     stats.append(mk('b', '', String(p.cves)), p.cves === 1 ? ' critical CVE · worst ' : ' critical CVEs · worst ',
-      mk('b', '', d3.format('.1f')(p.worst)), ' · ', mk('b', '', String(p.noauth)), ' need no login');
+      mk('b', '', d3.format('.1f')(p.worst)), ' · ', mk('b', '', String(p.noauth)), ' need no login · exploitation: ', mk('b', '', EXPLOIT_LABEL[p.rel]));
     const list = mk('ul', 'cva-clist');
     byKey.get(p.group).forEach((d) => {
       const li = mk('li', d.score >= 10 ? 'ten' : '');
@@ -906,6 +913,9 @@ dash.draw('cards', (el) => {
       tag('CVSS ' + d.cvss);
       tag(d.attack_vector, d.attack_vector === 'Network');
       tag(d.privileges === 'None' ? 'No auth' : 'Auth: ' + d.privileges, d.privileges === 'None');
+      if (d.exploit === 'active') tag('Exploited in the wild', true);
+      else if (d.exploit === 'poc') tag('Public PoC', true);
+      else if (d.exploit === 'automatable') tag('Automatable');
       if (d.cwe && d.cwe !== '—') tag(d.cwe);
       tag('via ' + d.cna);
       det.append(sm, mk('p', 'sum', d.summary), tags);

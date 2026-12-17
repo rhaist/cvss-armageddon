@@ -35,6 +35,22 @@ def scores(container):
     return out
 
 
+def exploit_of(adps):
+    """Exploitation evidence from CISA's ADP enrichment: active (KEV or SSVC), poc, automatable, none, or '' if unenriched."""
+    ssvc, kev = {}, False
+    for adp in adps:
+        for m in adp.get('metrics', []) or []:
+            o = m.get('other') or {}
+            kev = kev or o.get('type') == 'kev'
+            if o.get('type') == 'ssvc':
+                ssvc = {k: v for d in (o.get('content') or {}).get('options', []) for k, v in d.items()}
+    if kev or ssvc.get('Exploitation') == 'active':
+        return 'active'
+    if ssvc.get('Exploitation') == 'poc':
+        return 'poc'
+    return 'automatable' if ssvc.get('Automatable') == 'yes' else 'none' if ssvc else ''
+
+
 def clean(s):
     return re.sub(r'\s+', ' ', s or '').strip()
 
@@ -101,7 +117,7 @@ def main():
                      attack_vector={'N': 'Network', 'A': 'Adjacent', 'L': 'Local', 'P': 'Physical'}.get(av.group(1) if av else '', '?'),
                      privileges={'N': 'None', 'L': 'Low', 'H': 'High'}.get(pr.group(1) if pr else '', '?'),
                      cna=md.get('assignerShortName', ''), vendor=clean(aff.get('vendor', '')), product=clean(aff.get('product', '')),
-                     cwe=', '.join(dict.fromkeys(cwe)) or '—', summary=desc[:320] + ('…' if len(desc) > 320 else ''),
+                     cwe=', '.join(dict.fromkeys(cwe)) or '—', exploit=exploit_of(r['containers'].get('adp', []) or []), summary=desc[:320] + ('…' if len(desc) > 320 else ''),
                      published=row['published'], url='https://www.cve.org/CVERecord?id=' + row['id'], day=row['day'])
             c['group'] = group_of(c)[0]
             crit.append(c)
