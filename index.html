@@ -285,24 +285,31 @@ html,body{margin:0;background:#050505;color:#e9f2dd}
 @keyframes cvaMarquee{to{transform:translateX(-100%)}}
 @keyframes cvaBlink{to{visibility:hidden}}
 @keyframes cvaRainbow{to{background-position:200% 0}}
-/* ---------- home for Christmas ---------- */
+/* ---------- Doomsday Clock ---------- */
 .cva > header::after{content:"";display:table;clear:both}
-.cva-xmas{float:right;width:min(100%,290px);margin:0 0 12px 16px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:13px;position:relative;z-index:1}
-.cva-xmas-h{margin:0;font-weight:700;color:var(--tox)}
-.cva-xmas-big{margin:6px 0;font-size:15px;line-height:1.35;min-height:44px}
-.cva-xmas-big b{font-size:28px;color:var(--red);display:inline-block;font-variant-numeric:tabular-nums}
-.cva-xmas-cap{display:block;font-size:12px;color:var(--mut);margin:6px 0}
-.cva-xmas-cap input{width:7ch;font:inherit;padding:2px 4px;border-radius:4px;border:1px solid var(--line);background:#0a0d08;color:var(--fg)}
-.cva-xmas-small{margin:0;font-size:11.5px;color:var(--mut);line-height:1.45}
-.cva-xmas-small b{color:var(--fg)}
-.cva.geo .cva-xmas{border-radius:0;background:#003300;border:4px dashed #ff0000;box-shadow:4px 4px 0 #000;font-family:"Comic Relief","Comic Sans MS","Comic Sans","Comic Neue",Verdana,sans-serif}
-.cva.geo .cva-xmas-h{color:#ffff00;font-family:"Times New Roman",Times,serif;font-size:16px;text-shadow:1px 1px 0 #ff0000}
-.cva.geo .cva-xmas-big b{color:#ffffff;text-shadow:2px 2px 0 #ff0000}
-.cva.geo .cva-xmas-cap{color:#ccffcc}
-.cva.geo .cva-xmas-cap input{border-radius:0;border:2px inset #c0c0c0;background:#ffffff;color:#000000}
-.cva.geo .cva-xmas-small{color:#ccffcc}
-@media (prefers-reduced-motion:no-preference){ .cva.geo .cva-xmas{animation:cvaLights 1.2s steps(2) infinite} }
-@keyframes cvaLights{50%{border-color:#00ff00}}
+.cva-dc{float:right;width:min(100%,290px);margin:0 0 12px 16px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:13px;position:relative;z-index:1}
+.cva-dc-h{margin:0;font-weight:700;color:var(--tox)}
+.cva-dc-face{min-height:60px}
+.cva-dc-face svg{display:block;width:100%;max-width:140px;margin:6px auto 0}
+.cva-dc-face .face{fill:var(--bg);stroke:var(--line);stroke-width:2}
+.cva-dc-face .tick{stroke:var(--mut);stroke-width:2}
+.cva-dc-face .twelve{stroke:var(--red);stroke-width:5}
+.cva-dc-face .hand{stroke:var(--red);stroke-width:6;stroke-linecap:round}
+.cva-dc-face .hub{fill:var(--fg)}
+.cva-dc-big{margin:4px 0;font-size:15px;line-height:1.35;text-align:center}
+.cva-dc-big b{font-size:28px;color:var(--red);font-variant-numeric:tabular-nums}
+.cva-dc-board{margin:0 0 8px;font-size:12px;font-style:italic;line-height:1.45}
+.cva-dc-cap{display:block;font-size:12px;color:var(--mut);margin:6px 0}
+.cva-dc-cap input{width:7ch;font:inherit;padding:2px 4px;border-radius:4px;border:1px solid var(--line);background:#0a0d08;color:var(--fg)}
+.cva-dc-small{margin:0;font-size:11.5px;color:var(--mut);line-height:1.45}
+.cva-dc-small b{color:var(--fg)}
+.cva.geo .cva-dc{border-radius:0;background:#000;border:4px double #ff0000;box-shadow:4px 4px 0 #000;font-family:"Comic Relief","Comic Sans MS","Comic Sans","Comic Neue",Verdana,sans-serif}
+.cva.geo .cva-dc-h{color:#ffff00;font-family:"Times New Roman",Times,serif;font-size:16px;text-shadow:1px 1px 0 #ff0000}
+.cva.geo .cva-dc-big b{color:#ffffff;text-shadow:2px 2px 0 #ff0000}
+.cva.geo .cva-dc-board,.cva.geo .cva-dc-cap,.cva.geo .cva-dc-small{color:#ffcccc}
+.cva.geo .cva-dc-cap input{border-radius:0;border:2px inset #c0c0c0;background:#ffffff;color:#000000}
+@media (prefers-reduced-motion:no-preference){ .cva.geo .cva-dc{animation:cvaAlert 1.2s steps(2) infinite} }
+@keyframes cvaAlert{50%{border-color:#ffff00}}
 /* ---------- Windows 98 mode (98.css) ---------- */
 .cva-w98-bar{display:none}
 html:has(.cva.w98),html:has(.cva.w98) body{background:#008080}
@@ -313,7 +320,7 @@ html:has(.cva.w98),html:has(.cva.w98) body{background:#008080}
 .cva.w98.panic .cva-w98-bar{background:linear-gradient(90deg,#800000,#f00)}
 .cva.w98 .cva-title{color:navy;text-shadow:none;font-family:Arial,sans-serif}
 .cva.w98 .cva-stripe{border-radius:0}
-.cva.w98 .cva-card,.cva.w98 .cva-tile,.cva.w98 .cva-prod,.cva.w98 .cva-xmas{border:0;border-radius:0;background:silver;animation:none;
+.cva.w98 .cva-card,.cva.w98 .cva-tile,.cva.w98 .cva-prod,.cva.w98 .cva-dc{border:0;border-radius:0;background:silver;animation:none;
   box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #dfdfdf,inset -2px -2px grey,inset 2px 2px #fff}
 .cva.w98 .cva-card > .cva-h2{font-family:"Pixelated MS Sans Serif",Arial,sans-serif;font-size:11px}
 .cva.w98 .cva-tile .n,.cva.w98 .cva-quip,.cva.w98 .cva-bar .trk{background:#fff;border:0;border-radius:0;box-shadow:inset -1px -1px #fff,inset 1px 1px grey,inset -2px -2px #dfdfdf,inset 2px 2px #0a0a0a}
@@ -323,7 +330,7 @@ html:has(.cva.w98),html:has(.cva.w98) body{background:#008080}
 .cva.w98 .cva-btn{border:0;border-radius:0;background:silver;color:#222;text-shadow:none;font:11px "Pixelated MS Sans Serif",Arial,sans-serif;padding:0 12px;min-height:23px}
 .cva.w98 .cva-fold{border:0;border-radius:0;background:silver;color:#222;text-shadow:none;font:11px "Pixelated MS Sans Serif",Arial,sans-serif;padding:0 12px;min-height:23px}
 .cva.w98 .cva-btn[aria-pressed="true"]{box-shadow:inset -1px -1px #fff,inset 1px 1px #0a0a0a,inset -2px -2px #dfdfdf,inset 2px 2px grey}
-.cva.w98 .dash-select,.cva.w98 .cva-ctl input[type=search],.cva.w98 .cva-xmas-cap input{border:0;border-radius:0;background-color:#fff;color:#222;font:11px "Pixelated MS Sans Serif",Arial,sans-serif;padding:3px 4px}
+.cva.w98 .dash-select,.cva.w98 .cva-ctl input[type=search],.cva.w98 .cva-dc-cap input{border:0;border-radius:0;background-color:#fff;color:#222;font:11px "Pixelated MS Sans Serif",Arial,sans-serif;padding:3px 4px}
 .cva.w98 .dash-select{padding-right:32px}
 .cva.w98 .cva-tags span,.cva.w98 .cva-conf,.cva.w98 .cva-bar .fill{border-radius:0}
 .cva.w98 .cva-tip{background:#ffffe1;color:#000;border:1px solid #000;border-radius:0}
@@ -334,6 +341,7 @@ html:has(.cva.w98),html:has(.cva.w98) body{background:#008080}
 .cva.w98 .cva-gauge span{color:#c00000 !important}
 .cva.w98 .cva-gauge div div{color:#800000 !important}
 .cva.w98 .cva-public{color:#333}
+.cva.w98 .cva-dc-face .face{fill:#fff}
 /* ---------- phones ---------- */
 @media (max-width:640px){
   .cva > header{display:flex;flex-direction:column}
@@ -342,16 +350,16 @@ html:has(.cva.w98),html:has(.cva.w98) body{background:#008080}
   .cva > header > .cva-title{order:2}
   .cva > header > .cva-take{order:3}
   .cva > header > .cva-row{order:4}
-  .cva > header > .cva-xmas{order:5;float:none;width:100%;margin:16px 0 0}
+  .cva > header > .cva-dc{order:5;float:none;width:100%;margin:16px 0 0}
   .cva-btn,.dash-select,.cva-fold{min-height:44px}
   .cva-ctl input[type=search]{min-height:44px;flex-basis:100%}
   .cva-ctl label{min-height:44px}
   .cva-ctl .cva-chk input[type=checkbox]{width:22px;height:22px}
   .cva-count{margin-left:0}
-  .cva-xmas-cap input{min-height:36px;width:8ch;font-size:16px}
+  .cva-dc-cap input{min-height:36px;width:8ch;font-size:16px}
   .cva-clist summary{padding:10px 0;min-height:44px;align-items:center}
   .cva-sub,.cva-basis{font-size:13px}
-  .cva-xmas-small{font-size:12.5px}
+  .cva-dc-small,.cva-dc-board{font-size:12.5px}
   .cva-tags span,.cva-blab,.cva-pvendor,.cva-conf{font-size:11.5px}
   .cva-clist .vd{font-size:12px}
   .cva-prod-head{grid-template-columns:auto 1fr}
@@ -369,11 +377,13 @@ html:has(.cva.w98),html:has(.cva.w98) body{background:#008080}
   <div class="cva-marquee" id="ticker" role="marquee" aria-label="Breaking news ticker"><span class="cva-marquee-track" data-draw="ticker">—</span></div>
   <header id="hero">
     <div class="cva-stripe"></div>
-    <aside class="cva-xmas" id="xmas">
-      <p class="cva-xmas-h">🎄 You will be home for Christmas…</p>
-      <p class="cva-xmas-big" data-draw="xmas" aria-live="polite">—</p>
-      <label class="cva-xmas-cap">Your team patches <input type="number" id="cva-cap" min="1" max="100000" step="1" value="20" inputmode="numeric"> criticals a week</label>
-      <p class="cva-xmas-small" data-draw="xmasnote">—</p>
+    <aside class="cva-dc" id="doom">
+      <p class="cva-dc-h">☢ Doomsday Clock</p>
+      <div class="cva-dc-face" data-draw="dcface"></div>
+      <p class="cva-dc-big" data-draw="dc" aria-live="polite">—</p>
+      <p class="cva-dc-board" data-draw="dcboard">—</p>
+      <label class="cva-dc-cap">Your team patches <input type="number" id="cva-cap" min="1" max="100000" step="1" value="20" inputmode="numeric"> criticals a week</label>
+      <p class="cva-dc-small" data-draw="dcnote">—</p>
     </aside>
     <p class="cva-kicker">Fallout report · <span data-draw="range">—</span> · as of <span data-draw="asof">—</span> UTC</p>
     <h1 class="cva-title">☢ CVSS Armageddon</h1>
@@ -447,6 +457,7 @@ html:has(.cva.w98),html:has(.cva.w98) body{background:#008080}
     <p>Source: the CVE List V5 (CVEProject/cvelistV5 on GitHub). Included are records first published in the chosen window of UTC days (the last 14 at most), up to the snapshot time shown at the top. The last day was still going at snapshot time, so its late hours are empty, not quiet. Drupal is missing on purpose: it rates advisories on its own 25-point scale, and the CVE records for this month's Drupal advisories (such as CVE-2026-126725) had not been published to the CVE List at snapshot time.</p>
     <p>Score: the highest CVSS base score in each record, from the CNA or from CISA's ADP enrichment. The list mixes CVSS 3.1 and 4.0, which are different scales, so a 9.3 in 4.0 and a 9.3 in 3.1 don't mean the same thing. <span data-draw="unscored">—</span> of the records in this window had no score at all yet; NVD scoring usually lags, so some of those may turn critical later.</p>
     <p>Blast radius: a tier per product from 1 (under ~1k deployments) to 5 (millions), set from public install or internet-exposure counts where they exist (W3Techs, Censys, Shodan, watchTowr, BuiltWith, WordPress.org, ecosyste.ms), an order-of-magnitude judgement for well-known products, and no tier at all for the long tail. It measures how many systems might run the product, not how many are vulnerable: many of these bugs need a specific configuration, and internet-exposure counts undercount internal installs.</p>
+    <p>Doomsday Clock: starts at five minutes to midnight and halves for every 100 points of pressure in the selected window (10 per critical exploited in the wild, 1 per public PoC, 0.5 per perfect 10), and never goes below one second. A joke with real inputs, not a risk score.</p>
     <p>Exploitation: from CISA's ADP enrichment in the CVE record. <i>Exploited</i> means the CVE is on CISA's KEV list or SSVC says exploitation is active; <i>public PoC</i> means SSVC "poc"; <i>automatable</i> means SSVC says an attacker can reliably automate it; anything else, including records CISA hasn't enriched yet, counts as no evidence. The "blast × exploitation" ranking follows impact ≈ exploitation reliability × deployments: tiers are powers of ten, so each exploitation step adds as much as one tier. Unrated products stay at the bottom. Missing evidence is not proof of safety: a bug with no public exploit today can get a reliable one tomorrow. Check the vendor advisory before you wake anyone up.</p>
   </details>
 
@@ -586,7 +597,7 @@ window.cvaVerdict = (s, id) => {
       "Incident bridge opens in 3… 2…",
       "Even the vendor is panicking",
       "Max score, max stress",
-      "Cancel Christmas, keep the change window"]
+      "Cancel your leave, keep the change window"]
     : s >= 9.8 ? [
       "Patch before coffee",
       "Patch before your next blink",
@@ -1062,54 +1073,84 @@ dash.draw('cards', (el) => {
   }));
 });
 
-/* ---------- home for Christmas ---------- */
+/* ---------- Doomsday Clock ---------- */
+// Starts at five minutes to midnight and halves for every 100 points of pressure in the selected window:
+// 10 per critical exploited in the wild, 1 per public PoC, 0.5 per perfect 10. Never below one second.
+window.cvaDoomSeconds = (active, poc, tens) => Math.max(1, Math.round(300 * Math.pow(0.5, (active * 10 + poc + tens * 0.5) / 100)));
+console.assert(cvaDoomSeconds(0, 0, 0) === 300 && cvaDoomSeconds(10, 0, 0) === 150 && cvaDoomSeconds(1000, 0, 0) === 1, 'doomsday clock maths');
 window.cvaState.cap = 20;
 document.querySelectorAll('#cva-cap').forEach((i) => i.addEventListener('input', () => {
   const v = Number(i.value);
-  if (Number.isFinite(v) && v > 0) { window.cvaState.cap = v; dash.draw('xmas'); dash.draw('xmasnote'); }
+  if (Number.isFinite(v) && v > 0) { window.cvaState.cap = v; dash.draw('dcnote'); }
 }));
-window.cvaXmas = () => {
-  const s = dash.data('stats'), p = dash.data('pace');
-  if (s.status !== 'ok' || p.status !== 'ok' || !s.data || !s.data[0] || !p.data || !p.data[0]) return null;
-  const backlog = s.data[0].crit, inflow = p.data[0].per_week, cap = window.cvaState.cap;
-  const now = new Date();
-  const xmasThis = new Date(now.getFullYear(), 11, 24);
-  const target = now <= xmasThis ? xmasThis : new Date(now.getFullYear() + 1, 11, 24);
-  const weeksLeft = Math.max(1 / 7, (target - now) / (7 * 864e5));
-  const net = cap - inflow;
-  let years = null, xmasYear = null;
-  if (net > 0) {
-    years = backlog / net / 52.18;
-    const done = new Date(now.getTime() + years * 365.25 * 864e5);
-    xmasYear = done <= new Date(done.getFullYear(), 11, 24) ? done.getFullYear() : done.getFullYear() + 1;
+dash.calc('doom', {
+  inputs: ['crit_win', 'ranked'],
+  fn: (crit, ranked) => {
+    const is = { active: (d) => d.exploit === 'active', poc: (d) => d.exploit === 'poc', tens: (d) => d.score >= 10 };
+    const n = { active: crit.filter(is.active).length, poc: crit.filter(is.poc).length, tens: crit.filter(is.tens).length };
+    const weight = { active: n.active * 10, poc: n.poc, tens: n.tens * 0.5 };
+    const driver = weight.active + weight.poc + weight.tens < 10 ? 'calm' : ['active', 'poc', 'tens'].reduce((a, b) => (weight[b] > weight[a] ? b : a));
+    // "led by" = the widest-blast product behind the main driver
+    const lead = driver === 'calm' ? '' : (ranked.find((p) => crit.some((d) => d.group === p.group && is[driver](d))) || {}).name || '';
+    return [{ seconds: cvaDoomSeconds(n.active, n.poc, n.tens), driver, count: n[driver] || 0, lead }];
   }
-  const needed = Math.ceil(inflow + backlog / weeksLeft);
-  return { backlog, inflow, cap, years, xmasYear, needed, times: needed / cap, targetYear: target.getFullYear() };
-};
-dash.draw('xmas', (el) => {
-  const x = cvaXmas();
-  el.classList.toggle('dash-skeleton', dash.data('stats').status === 'loading' || dash.data('pace').status === 'loading');
-  if (!x) { el.textContent = '—'; return; }
-  const b = document.createElement('b');
-  if (x.years === null) {
-    b.textContent = 'NEVER 🎅';
-    el.replaceChildren('…', b, document.createElement('br'), 'New criticals arrive faster than you patch, so the queue only grows.');
-    return;
-  }
-  b.textContent = (x.years < 10 ? d3.format('.1f')(x.years) : d3.format(',.0f')(x.years)) + ' years';
-  el.replaceChildren('…in ', b, document.createElement('br'),
-    x.xmasYear === x.targetYear ? `Christmas ${x.xmasYear} 🎉 Pack your bags.` : `That's Christmas ${x.xmasYear}. Tell the family to start without you.`);
 });
-dash.draw('xmasnote', (el) => {
-  const x = cvaXmas();
-  if (!x) { el.textContent = '—'; return; }
+const DC_BOARD = {
+  active: [(n, p) => `Moved closer: ${n} exploited in the wild, led by ${p}.`,
+    (n, p) => `${p} is being exploited. The board has stopped making coffee.`,
+    (n, p) => `Exploited in the wild: ${n}. The board drafted this statement over ${p}'s VPN, then deleted it.`],
+  poc: [(n, p) => `${n} public exploits are up on GitHub, starting with ${p}. The board has starred them all.`,
+    (n, p) => `Proof-of-concept season: ${n} PoCs. ${p} is trending.`],
+  tens: [(n, p) => `${n} perfect 10s, ${p} among them. The board has run out of fingers.`,
+    (n) => `The judges awarded ${n} perfect 10s. Nobody clapped.`],
+  calm: [() => 'An unusual calm. The board does not trust it.', () => 'Quiet window. The board suspects the CVE feed is down.']
+};
+const doomOne = () => { const r = dash.data('doom'); return r.status === 'ok' && r.data && r.data[0] ? r.data[0] : null; };
+dash.draw('dcface', (el) => {
+  const d = doomOne();
+  el.classList.toggle('dash-skeleton', dash.data('doom').status === 'loading');
+  if (!d) { el.textContent = ''; return; }
+  const R = 100, cx = 110, cy = 110, pt = (deg, len) => [cx + Math.sin(deg * Math.PI / 180) * len, cy - Math.cos(deg * Math.PI / 180) * len];
+  const svg = d3.select(el).html('').append('svg').attr('viewBox', '0 0 122 118').attr('role', 'img')
+    .attr('aria-label', `Clock face: ${d.seconds} seconds to midnight`);
+  svg.append('path').attr('class', 'face').attr('d', `M${cx},${cy}L${cx - R},${cy}A${R},${R} 0 0 1 ${cx},${cy - R}Z`);
+  d3.range(16).forEach((m) => {  // the last quarter-hour, one tick a minute
+    const [x1, y1] = pt(-m * 6, R * (m % 5 ? 0.88 : 0.76)), [x2, y2] = pt(-m * 6, R * 0.98);
+    svg.append('line').attr('class', m ? 'tick' : 'twelve').attr('x1', x1).attr('y1', y1).attr('x2', x2).attr('y2', y2);
+  });
+  const hand = svg.append('line').attr('class', 'hand').attr('x1', cx).attr('y1', cy).attr('x2', cx).attr('y2', cy - R * 0.9);
+  svg.append('circle').attr('class', 'hub').attr('cx', cx).attr('cy', cy).attr('r', 7);
+  const deg = -d.seconds / 10;  // the minute hand sits seconds/60 minutes before 12, 6° a minute
+  const motion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+  if (motion && !el.dataset.played) {
+    el.dataset.played = '1';
+    hand.attr('transform', `rotate(-90,${cx},${cy})`).transition().duration(1600).ease(d3.easeCubicOut).attr('transform', `rotate(${deg},${cx},${cy})`);
+  } else hand.attr('transform', `rotate(${deg},${cx},${cy})`);
+});
+dash.draw('dc', (el) => {
+  const d = doomOne();
+  if (!d) { el.textContent = '—'; return; }
+  const b = document.createElement('b'); b.textContent = String(d.seconds);
+  el.replaceChildren(b, d.seconds === 1 ? ' second to midnight' : ' seconds to midnight');
+});
+dash.draw('dcboard', (el) => {
+  const d = doomOne();
+  if (!d) { el.textContent = '—'; return; }
+  const pool = DC_BOARD[d.driver];
+  let h = 0; for (const ch of d.driver + d.count + d.lead) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  el.textContent = '“' + pool[h % pool.length](d.count, d.lead || 'someone') + '”';
+});
+dash.draw('dcnote', (el) => {
+  const p = dash.data('pace');
+  if (p.status !== 'ok' || !p.data || !p.data[0]) { el.textContent = '—'; return; }
+  const inflow = p.data[0].per_week, times = inflow / window.cvaState.cap;
   const B = (t) => { const e = document.createElement('b'); e.textContent = t; return e; };
-  const punch = x.times <= 1 ? 'Your team already manages that. Suspicious.'
-    : x.times <= 3 ? 'Doable, if nobody takes holiday.'
-    : x.times <= 20 ? 'Start recruiting elves.'
-    : 'Even Santa\'s workshop would say no.';
-  el.replaceChildren('Backlog: ', B(String(x.backlog)), ' criticals in this window. New ones arrive at about ',
-    B(String(x.inflow)), ` a week (14-day average). To be home by 24 Dec ${x.targetYear} you'd need ~${d3.format(',')(x.needed)} patched a week: ${x.times < 10 ? d3.format('.1f')(x.times) : d3.format(',.0f')(x.times)}× your team. ${punch}`);
+  const punch = times <= 1 ? 'You are keeping up. The board finds this suspicious.'
+    : times <= 3 ? 'Doable, if nobody takes leave.'
+    : times <= 20 ? 'Start recruiting.'
+    : 'The board recommends a bigger team, or a smaller internet.';
+  el.replaceChildren('The internet ships about ', B(d3.format(',')(inflow)), ' criticals a week (14-day average). Winding the clock back would take ',
+    B((times < 10 ? d3.format('.1f')(times) : d3.format(',.0f')(times)) + '×'), ' your team. ' + punch);
 });
 
 /* ---------- 1998 mode ---------- */
