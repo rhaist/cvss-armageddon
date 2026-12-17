@@ -536,10 +536,58 @@ dash.calc('ranked', {
 <script>
 window.cvaState = { q: '', vendor: '', noauth: false };
 window.cvaVerdict = (s, id) => {
-  const pools = s >= 10 ? ['MELTDOWN · cancel the weekend', 'Perfect 10. The judges are horrified.', 'DEFCON 1 · locate the fire extinguisher', 'Ten out of ten. Would not recommend.']
-    : s >= 9.8 ? ['Patch before coffee', 'Patch before your next blink', 'The SOC group chat is already typing…', 'Exploit drops before lunch, probably']
-    : s >= 9.5 ? ['Patch before lunch', 'Lunch is cancelled', 'Somebody\'s on-call phone just buzzed', 'Patch before the vendor webinar invite']
-    : ['Patch before the board asks', 'Patch before it trends on social media', 'Patch before the auditor finds it', 'Patch before Friday 16:59'];
+  const pools = s >= 10 ? [
+      "MELTDOWN · cancel the weekend",
+      "Perfect 10. The judges are horrified.",
+      "DEFCON 1 · locate the fire extinguisher",
+      "Ten out of ten. Would not recommend.",
+      "Wake the CISO. Yes, now.",
+      "Unplug it and walk away slowly",
+      "The scale stops here. So does your sleep.",
+      "This one comes with its own war room",
+      "Incident bridge opens in 3… 2…",
+      "Even the vendor is panicking",
+      "Max score, max stress",
+      "Cancel Christmas, keep the change window"]
+    : s >= 9.8 ? [
+      "Patch before coffee",
+      "Patch before your next blink",
+      "The SOC group chat is already typing…",
+      "Exploit drops before lunch, probably",
+      "Shodan already knows your IP",
+      "So close to 10 it hurts",
+      "Botnets read the CVE feed too",
+      "Somebody is writing the Metasploit module",
+      "Patch before the first GitHub PoC",
+      "The honeypots are getting busy",
+      "Mass scanning ETA: one long weekend",
+      "The vendor PSIRT is drafting an apology"]
+    : s >= 9.5 ? [
+      "Patch before lunch",
+      "Lunch is cancelled",
+      "Somebody's on-call phone just buzzed",
+      "Patch before the vendor webinar invite",
+      "Patch before the daily stand-up",
+      "Not a 10, but a convincing impression of one",
+      "Lunch is now a sandwich at your desk",
+      "Patch before your manager reads the headline",
+      "Patch before it gets a logo and a website",
+      "Put the kettle on. Long afternoon ahead.",
+      "Patch before the threat-intel newsletter lands",
+      "Pager says hello"]
+    : [
+      "Patch before the board asks",
+      "Patch before it trends on social media",
+      "Patch before the auditor finds it",
+      "Patch before Friday 16:59",
+      "Patch before the pentest report",
+      "Critical, but politely so",
+      "Patch before someone gives it a name",
+      "Patch before the long weekend",
+      "Low enough to argue about, high enough to lose",
+      "Patch before the customer security questionnaire asks",
+      "Patch before your insurer notices",
+      "Patch before the intern finds it on Shodan"];
   let h = 0; for (const ch of String(id || '')) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   return pools[h % pools.length];
 };
@@ -603,7 +651,23 @@ const QUIPS = [
   'Change freeze? The CVEs did not get the memo.',
   'Somewhere a pentester just whispered "nice".',
   'Asking the board for budget: CVSS 10. Getting it: CVSS 0.1.',
-  'Patch now, or schedule a very long meeting about why you didn\'t.'
+  'Patch now, or schedule a very long meeting about why you didn\'t.',
+  "Defence in depth: three layers of \"it should be fine\".",
+  "Our patch SLA is 30 days. The exploit SLA is 30 minutes.",
+  "End-of-life appliances are immortal in production.",
+  "Legacy system: anything that works and nobody dares to touch.",
+  "Shadow IT: the asset inventory you didn't know you had.",
+  "Our threat model is \"please don't\".",
+  "Compliance achieved. Security pending.",
+  "The S in IoT stands for security.",
+  "Least privilege: everyone is domain admin, but feels bad about it.",
+  "Every temporary firewall rule is permanent.",
+  "The backup is fine. Nobody has tested the restore.",
+  "\"Fixed in the next release\" — every release since 2014.",
+  "Yes, CVSS 10 is the maximum. No, it does not go to 11.",
+  "Security through obscurity, now with less obscurity.",
+  "Patched on paper, exploited in practice.",
+  "The vulnerability scanner found 4,000 issues and one existential crisis."
 ];
 window.cvaQuip = Math.floor(Math.random() * QUIPS.length);
 dash.draw('quip', {
@@ -637,7 +701,23 @@ dash.draw('quip', {
     '> Checking cyber insurance policy... page 47 says no',
     '> Updating LinkedIn... "Open to work"',
     '> Consulting the incident response plan... last edited 2019',
-    '> Asking the intern... the intern has a theory'
+    '> Asking the intern... the intern has a theory',
+    "> Checking asset inventory... spreadsheet last saved 2021",
+    "> Isolating affected hosts... affected hosts: yes",
+    "> Contacting the CISO... CISO is on a plane",
+    "> Reading the vendor advisory... advisory returns 404",
+    "> Running vulnerability scan... the scanner is also vulnerable",
+    "> Escalating to management... management escalated it back",
+    "> Engaging IR retainer... retainer expired last Tuesday",
+    "> Updating status page... status page hosted on affected server",
+    "> Pulling firewall logs... logging disabled for performance",
+    "> Requesting change approval... change board meets Thursday",
+    "> Hunting for indicators of compromise... found indicators of panic",
+    "> Notifying legal... legal says \"no comment\"",
+    "> Turning it off and on again... it will not turn on again",
+    "> Ordering pizza for the war room... OK",
+    "> Generating root cause... root cause: computers",
+    "> Searching Stack Overflow... closed as duplicate"
   ];
   const $ = (id) => document.getElementById(id);
   const alarm = $('cva-alarm');
@@ -1004,7 +1084,11 @@ dash.draw('counter', (el) => {
   document.querySelectorAll('#cva-2026').forEach((b) => b.addEventListener('click', () => setGeo(false)));
   document.querySelectorAll('#cva-1998').forEach((b) => b.addEventListener('click', () => setGeo(true)));
   document.querySelectorAll('#cva-gb').forEach((b) => b.addEventListener('click', () => {
-    document.querySelectorAll('#gb-msg').forEach((p) => { p.hidden = !p.hidden; });
+    const GB = ["📖 Guestbook closed for maintenance. The comment form accepted <script> tags. All of them.", "📖 Guestbook closed. Last entry: \"nice site!! check out my free crypto miner\".", "📖 Guestbook moved to the cloud. The cloud says it was never here.", "📖 Guestbook full. All 640 KB of it."];
+    document.querySelectorAll('#gb-msg').forEach((p) => {
+      if (p.hidden) { window.cvaGb = window.cvaGb || [p.textContent, ...GB]; p.textContent = window.cvaGb[Math.floor(Math.random() * window.cvaGb.length)]; }
+      p.hidden = !p.hidden;
+    });
   }));
   document.querySelectorAll('#cva-random').forEach((b) => b.addEventListener('click', () => {
     const rows = cvaFiltered() || [];
