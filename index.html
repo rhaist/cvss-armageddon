@@ -103,6 +103,9 @@ html,body{margin:0;background:#050505;color:#e9f2dd}
 <style>
 .cva{--bg:#0c0f0a;--panel:#141a11;--line:#2a3524;--fg:#e9f2dd;--mut:#93a387;--tox:#b6ff3b;--haz:#ffb000;--hot:#ff4d2e;--red:#ff2d55;
   background:var(--bg);color:var(--fg);border-radius:14px;padding:clamp(14px,3vw,28px);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;position:relative;overflow:hidden}
+/* chart palette: the d3 code reads these, so each look can recolour the charts */
+.cva{--c-crit:#ff2d55;--c-high:#ff7a1a;--c-med:#c9a400;--c-low:#5d8a3a;--c-calm:#3f6b2a;--c-rest:#3d4a35;--c-unscored:#56634d;--c-new-crit:#ff4d2e;--c-vendor:#ff7a1a;
+  --c-axis:#93a387;--c-grid:#22301c;--c-domain:#2a3524;--c-needle:#e9f2dd;--c-gauge-num:#ff2d55;--c-gauge-lab:#ffb000}
 .cva *{box-sizing:border-box}
 .cva a{color:var(--tox)}
 .cva-stripe{height:10px;border-radius:4px;margin-bottom:16px;background:repeating-linear-gradient(-45deg,var(--haz) 0 14px,#111 14px 28px)}
@@ -313,19 +316,25 @@ html,body{margin:0;background:#050505;color:#e9f2dd}
 /* ---------- 1995 look (98.css) ---------- */
 .cva-w98-bar{display:none}
 html:has(.cva.w98),html:has(.cva.w98) body{background:#008080}
-.cva.w98{--bg:silver;--panel:silver;--line:grey;--fg:#000;--mut:#333;--tox:navy;--haz:#800000;--hot:#c00000;--red:#f00;
+/* two inks plus one alarm: black text, navy for headings and labels, maroon for emphasis, red only for critical */
+.cva.w98{--bg:silver;--panel:silver;--line:grey;--fg:#000;--mut:#333;--tox:navy;--haz:navy;--hot:#800000;--red:#c00000;
+  --c-crit:#c00000;--c-high:#e07000;--c-med:#d4a800;--c-low:#008080;--c-calm:#008080;--c-rest:navy;--c-none:#808080;--c-unscored:#a8a8a8;--c-new-crit:#c00000;--c-vendor:navy;
+  --c-axis:#222;--c-grid:#a8a8a8;--c-domain:#404040;--c-needle:#000;--c-gauge-num:#c00000;--c-gauge-lab:navy;
   border-radius:0;background:silver;color:#000;padding:3px 16px 16px;font-family:"Pixelated MS Sans Serif",Arial,sans-serif;font-size:12px;
   box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #dfdfdf,inset -2px -2px grey,inset 2px 2px #fff}
 .cva.w98 .cva-w98-bar{display:flex;margin:0 -13px 14px}
 .cva.w98.panic .cva-w98-bar{background:linear-gradient(90deg,#800000,#f00)}
 .cva.w98 .cva-title{color:navy;text-shadow:none;font-family:Arial,sans-serif}
-.cva.w98 .cva-stripe{border-radius:0}
+/* the hazard stripe becomes a sunken progress bar */
+.cva.w98 .cva-stripe{height:20px;padding:3px;border-radius:0;animation:none;background:repeating-linear-gradient(90deg,navy 0 10px,transparent 10px 12px) content-box,#fff;
+  box-shadow:inset -1px -1px #fff,inset 1px 1px grey,inset -2px -2px #dfdfdf,inset 2px 2px #0a0a0a}
 .cva.w98 .cva-card,.cva.w98 .cva-tile,.cva.w98 .cva-prod,.cva.w98 .cva-dc{border:0;border-radius:0;background:silver;animation:none;
   box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #dfdfdf,inset -2px -2px grey,inset 2px 2px #fff}
 .cva.w98 .cva-card > .cva-h2{font-family:"Pixelated MS Sans Serif",Arial,sans-serif;font-size:11px}
-.cva.w98 .cva-tile .n,.cva.w98 .cva-quip,.cva.w98 .cva-bar .trk{background:#fff;border:0;border-radius:0;box-shadow:inset -1px -1px #fff,inset 1px 1px grey,inset -2px -2px #dfdfdf,inset 2px 2px #0a0a0a}
+.cva.w98 .cva-tile .n,.cva.w98 .cva-bar .trk{background:#fff;border:0;border-radius:0;box-shadow:inset -1px -1px #fff,inset 1px 1px grey,inset -2px -2px #dfdfdf,inset 2px 2px #0a0a0a}
 .cva.w98 .cva-tile .n{padding:4px 6px}
-.cva.w98 .cva-quip{background:#ffffe1;color:#000}
+.cva.w98 .cva-quip{border:0;border-radius:0;background:silver;color:#000;box-shadow:inset -1px -1px #fff,inset 1px 1px grey} /* a status-bar field */
+.cva.w98 .cva-clist .vd{color:#404040}
 .cva.w98 .cva-prod.t5 .cva-pname{color:navy;text-shadow:none}
 .cva.w98 .cva-btn{border:0;border-radius:0;background:silver;color:#222;text-shadow:none;font:11px "Pixelated MS Sans Serif",Arial,sans-serif;padding:0 12px;min-height:23px}
 .cva.w98 .cva-fold{border:0;border-radius:0;background:silver;color:#222;text-shadow:none;font:11px "Pixelated MS Sans Serif",Arial,sans-serif;padding:0 12px;min-height:23px}
@@ -334,12 +343,6 @@ html:has(.cva.w98),html:has(.cva.w98) body{background:#008080}
 .cva.w98 .dash-select{padding-right:32px}
 .cva.w98 .cva-tags span,.cva.w98 .cva-conf,.cva.w98 .cva-bar .fill{border-radius:0}
 .cva.w98 .cva-tip{background:#ffffe1;color:#000;border:1px solid #000;border-radius:0}
-/* d3 sets inline colours tuned for the dark themes; recolour them for silver */
-.cva.w98 .cva-chart text,.cva.w98 .cva-gauge text{fill:#222 !important}
-.cva.w98 .cva-gauge line{stroke:#000 !important}
-.cva.w98 .cva-gauge circle{fill:#000 !important}
-.cva.w98 .cva-gauge span{color:#c00000 !important}
-.cva.w98 .cva-gauge div div{color:#800000 !important}
 .cva.w98 .cva-public{color:#333}
 .cva.w98 .cva-dc-face .face{fill:#fff}
 /* ---------- phones ---------- */
@@ -420,7 +423,7 @@ html:has(.cva.w98),html:has(.cva.w98) body{background:#008080}
     </div>
     <div class="cva-card" id="hour-card">
       <h2 class="cva-h2">When the bombs dropped</h2>
-      <p class="cva-sub">New CVEs per <span data-draw="unit">—</span> (UTC) · <span style="color:var(--hot)">■</span> critical <span style="color:#3d4a35">■</span> everything else</p>
+      <p class="cva-sub">New CVEs per <span data-draw="unit">—</span> (UTC) · <span style="color:var(--c-new-crit)">■</span> critical <span style="color:var(--c-rest)">■</span> everything else</p>
       <div class="cva-chart" data-draw="hours"></div>
     </div>
     <div class="cva-card" id="sev-card">
@@ -851,7 +854,7 @@ dash.draw('gauge', (el) => {
   const w = Math.max(220, el.clientWidth || 300), h = Math.min(190, w * 0.62);
   const cx = w / 2, cy = h - 26, R = Math.min(w / 2 - 28, h - 40);
   const ang = d3.scaleLinear().domain([0, 10]).range([-Math.PI / 2, Math.PI / 2]);
-  const zones = [[0, 4, '#3f6b2a'], [4, 7, '#c9a400'], [7, 9, '#ff7a1a'], [9, 10, '#ff2d55']];
+  const zones = [[0, 4, 'var(--c-calm)'], [4, 7, 'var(--c-med)'], [7, 9, 'var(--c-high)'], [9, 10, 'var(--c-crit)']];
   el.replaceChildren();
   const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${w} ${h}`)
     .attr('role', 'img').attr('aria-label', `Gauge: worst CVSS score in this window is ${max}`);
@@ -862,11 +865,11 @@ dash.draw('gauge', (el) => {
     const a = ang(v) - Math.PI / 2;
     g.append('text').attr('x', Math.cos(a) * (R + 9)).attr('y', Math.sin(a) * (R + 9) + 4)
       .attr('text-anchor', v === 0 ? 'end' : v === 10 ? 'start' : 'middle')
-      .style('fill', '#93a387').style('font-size', '10px').text(v);
+      .style('fill', 'var(--c-axis)').style('font-size', '10px').text(v);
   });
   const needle = g.append('line').attr('x1', 0).attr('y1', 0).attr('x2', 0).attr('y2', -R * 0.92)
-    .style('stroke', '#e9f2dd').style('stroke-width', 3).style('stroke-linecap', 'round');
-  g.append('circle').attr('r', 7).style('fill', '#e9f2dd');
+    .style('stroke', 'var(--c-needle)').style('stroke-width', 3).style('stroke-linecap', 'round');
+  g.append('circle').attr('r', 7).style('fill', 'var(--c-needle)');
   const target = ang(max) * 180 / Math.PI;
   const motion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
   if (motion && !el.dataset.played) {
@@ -877,10 +880,10 @@ dash.draw('gauge', (el) => {
   const box = document.createElement('div');
   box.style.cssText = 'text-align:center;margin-top:-6px';
   const num = document.createElement('span');
-  num.style.cssText = 'font-size:30px;font-weight:800;color:#ff2d55;font-variant-numeric:tabular-nums';
+  num.style.cssText = 'font-size:30px;font-weight:800;color:var(--c-gauge-num);font-variant-numeric:tabular-nums';
   num.textContent = d3.format('.1f')(max);
   const lab = document.createElement('div');
-  lab.style.cssText = 'font-size:11px;letter-spacing:.14em;color:#ffb000';
+  lab.style.cssText = 'font-size:11px;letter-spacing:.14em;color:var(--c-gauge-lab)';
   lab.textContent = label;
   box.append(num, lab);
   el.append(box);
@@ -900,20 +903,20 @@ dash.draw('hours', (el) => {
   const y = d3.scaleLinear().domain([0, d3.max(rows, (d) => d.total) || 1]).nice().range([h - m.b, m.t]);
   const ya = svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(w - m.l - m.r)));
   ya.select('.domain').remove();
-  ya.selectAll('line').style('stroke', '#22301c');
-  ya.selectAll('text').style('fill', '#93a387').style('font-size', '10px');
+  ya.selectAll('line').style('stroke', 'var(--c-grid)');
+  ya.selectAll('text').style('fill', 'var(--c-axis)').style('font-size', '10px');
   const step = rows.length > 16 ? (w < 420 ? 6 : 3) : (w < 420 ? 3 : (rows.length > 8 ? 2 : 1));
   const xa = svg.append('g').attr('transform', `translate(0,${h - m.b})`)
     .call(d3.axisBottom(x).tickValues(rows.map((d) => d.label).filter((v, i) => i % step === 0))
       .tickFormat((v) => v.length === 10 ? d3.utcFormat('%-d %b')(new Date(v + 'T00:00:00Z')) : v.slice(0, 2)).tickSize(0));
-  xa.select('.domain').style('stroke', '#2a3524');
-  xa.selectAll('text').style('fill', '#93a387').style('font-size', '10px').attr('dy', '1.2em');
+  xa.select('.domain').style('stroke', 'var(--c-domain)');
+  xa.selectAll('text').style('fill', 'var(--c-axis)').style('font-size', '10px').attr('dy', '1.2em');
   const tip = document.createElement('div'); tip.className = 'cva-tip'; tip.hidden = true; el.append(tip);
   const g = svg.append('g').selectAll('g').data(rows).join('g');
   g.append('rect').attr('x', (d) => x(d.label)).attr('width', x.bandwidth())
-    .attr('y', (d) => y(d.rest)).attr('height', (d) => y(0) - y(d.rest)).style('fill', '#3d4a35');
+    .attr('y', (d) => y(d.rest)).attr('height', (d) => y(0) - y(d.rest)).style('fill', 'var(--c-rest)');
   g.append('rect').attr('x', (d) => x(d.label)).attr('width', x.bandwidth())
-    .attr('y', (d) => y(d.total)).attr('height', (d) => y(d.rest) - y(d.total)).style('fill', '#ff4d2e');
+    .attr('y', (d) => y(d.total)).attr('height', (d) => y(d.rest) - y(d.total)).style('fill', 'var(--c-new-crit)');
   g.append('rect').attr('x', (d) => x(d.label) - 1).attr('width', x.bandwidth() + 2).attr('y', m.t).attr('height', h - m.t - m.b)
     .style('fill', 'transparent')
     .on('pointerenter pointermove', (ev, d) => {
@@ -944,12 +947,12 @@ function barList(el, id, rowsFn) {
     return row;
   }));
 }
-const SEV = { critical: ['☢ Critical', '#ff2d55'], high: ['🔥 High', '#ff7a1a'], medium: ['⚠ Medium', '#c9a400'], low: ['🫠 Low', '#5d8a3a'], none: ['None', '#3d4a35'], unscored: ['❓ Unscored (yet)', '#56634d'] };
+const SEV = { critical: ['☢ Critical', 'var(--c-crit)'], high: ['🔥 High', 'var(--c-high)'], medium: ['⚠ Medium', 'var(--c-med)'], low: ['🫠 Low', 'var(--c-low)'], none: ['None', 'var(--c-none, var(--c-rest))'], unscored: ['❓ Unscored (yet)', 'var(--c-unscored)'] };
 dash.draw('sev', (el) => barList(el, 'by_severity', (rows) => rows.map((d) => ({
-  label: (SEV[d.severity] || [d.severity])[0], value: d.count, color: (SEV[d.severity] || [0, '#3d4a35'])[1]
+  label: (SEV[d.severity] || [d.severity])[0], value: d.count, color: (SEV[d.severity] || [0, 'var(--c-rest)'])[1]
 }))));
 dash.draw('vend', (el) => barList(el, 'by_vendor', (rows) => rows.slice(0, 10).map((d, i) => ({
-  label: d.vendor || 'No vendor named', value: d.count, color: i === 0 ? '#ff2d55' : '#ff7a1a'
+  label: d.vendor || 'No vendor named', value: d.count, color: i === 0 ? 'var(--c-crit)' : 'var(--c-vendor)'
 }))));
 </script>
 
