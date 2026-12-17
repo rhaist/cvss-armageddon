@@ -211,6 +211,7 @@ html,body{margin:0;background:#050505;color:#e9f2dd}
 .cva-clist .sc{font-weight:800;color:var(--hot);font-variant-numeric:tabular-nums}
 .cva-clist .ten .sc{color:var(--red)}
 .cva-clist .vd{color:var(--haz);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.cva-fold{align-self:flex-start;font:inherit;font-size:12px;font-weight:700;padding:5px 10px;border:1px dashed var(--haz);border-radius:6px;background:transparent;color:var(--haz);cursor:pointer}
 .cva-clist .sum{font-size:12px;color:var(--mut);margin:6px 0;line-height:1.45;overflow-wrap:anywhere}
 @media (prefers-reduced-motion:no-preference){.cva-prod.t5{animation:cvaGlow 2.2s ease-in-out infinite}}
 @keyframes cvaGlow{50%{box-shadow:0 0 36px rgba(255,45,85,.5)}}
@@ -242,6 +243,8 @@ html,body{margin:0;background:#050505;color:#e9f2dd}
 .cva.geo .cva-pname{font-family:"Times New Roman",Times,serif;color:#00ff00;text-shadow:2px 2px 0 #000}
 .cva.geo .cva-prod.t5 .cva-pname{color:#ffff00;text-shadow:2px 2px 0 #ff00ff}
 .cva.geo .cva-btn{border-radius:0;border:3px outset #e0e0e0;background:#c0c0c0;color:#000;font:bold 13px Tahoma,"MS Sans Serif",Arial,sans-serif}
+.cva.geo .cva-fold{border:3px outset #e0e0e0;border-radius:0;background:#c0c0c0;color:#000;font:bold 12px Tahoma,"MS Sans Serif",Arial,sans-serif}
+.cva.geo .cva-fold:active{border-style:inset}
 .cva.geo .cva-btn:active,.cva.geo .cva-btn[aria-pressed="true"]{border-style:inset}
 .cva.geo .cva-btn[aria-pressed="true"]{background:#ff00ff;color:#fff}
 .cva.geo a{color:#00ffff;text-decoration:underline}
@@ -318,6 +321,7 @@ html:has(.cva.w98),html:has(.cva.w98) body{background:#008080}
 .cva.w98 .cva-quip{background:#ffffe1;color:#000}
 .cva.w98 .cva-prod.t5 .cva-pname{color:navy;text-shadow:none}
 .cva.w98 .cva-btn{border:0;border-radius:0;background:silver;color:#222;text-shadow:none;font:11px "Pixelated MS Sans Serif",Arial,sans-serif;padding:0 12px;min-height:23px}
+.cva.w98 .cva-fold{border:0;border-radius:0;background:silver;color:#222;text-shadow:none;font:11px "Pixelated MS Sans Serif",Arial,sans-serif;padding:0 12px;min-height:23px}
 .cva.w98 .cva-btn[aria-pressed="true"]{box-shadow:inset -1px -1px #fff,inset 1px 1px #0a0a0a,inset -2px -2px #dfdfdf,inset 2px 2px grey}
 .cva.w98 .dash-select,.cva.w98 .cva-ctl input[type=search],.cva.w98 .cva-xmas-cap input{border:0;border-radius:0;background-color:#fff;color:#222;font:11px "Pixelated MS Sans Serif",Arial,sans-serif;padding:3px 4px}
 .cva.w98 .dash-select{padding-right:32px}
@@ -339,7 +343,7 @@ html:has(.cva.w98),html:has(.cva.w98) body{background:#008080}
   .cva > header > .cva-take{order:3}
   .cva > header > .cva-row{order:4}
   .cva > header > .cva-xmas{order:5;float:none;width:100%;margin:16px 0 0}
-  .cva-btn,.dash-select{min-height:44px}
+  .cva-btn,.dash-select,.cva-fold{min-height:44px}
   .cva-ctl input[type=search]{min-height:44px;flex-basis:100%}
   .cva-ctl label{min-height:44px}
   .cva-ctl .cva-chk input[type=checkbox]{width:22px;height:22px}
@@ -964,6 +968,8 @@ window.cvaState.all = false;
 document.querySelectorAll('#cva-sort').forEach((s) => s.addEventListener('change', () => { window.cvaState.sort = s.value; dash.draw('cards'); }));
 document.querySelectorAll('#cva-more').forEach((b) => b.addEventListener('click', () => { window.cvaState.all = true; dash.draw('cards'); }));
 
+const CVE_CAP = 5; // most products have ≤ 5 criticals; longer lists fold
+window.cvaState.open = new Set();
 const TIER_LABEL = { 5: 'PLANET-WIDE', 4: 'CONTINENTAL', 3: 'CITY-WIDE', 2: 'NEIGHBOURHOOD', 1: 'YOUR CUBICLE', 0: 'UNKNOWN' };
 
 dash.draw('topblast', (el) => {
@@ -1015,8 +1021,10 @@ dash.draw('cards', (el) => {
     stats.append(mk('b', '', String(p.cves)), p.cves === 1 ? ' critical CVE · worst ' : ' critical CVEs · worst ',
       mk('b', '', d3.format('.1f')(p.worst)), ' · ', mk('b', '', String(p.noauth)), ' need no login · exploitation: ', mk('b', '', EXPLOIT_LABEL[p.rel]));
     const list = mk('ul', 'cva-clist');
-    byKey.get(p.group).forEach((d) => {
+    const cves = byKey.get(p.group), open = window.cvaState.open.has(p.group), extra = [];
+    cves.forEach((d, n) => {
       const li = mk('li', d.score >= 10 ? 'ten' : '');
+      if (n >= CVE_CAP) { li.hidden = !open; extra.push(li); }
       const det = mk('details');
       det.id = 'cve-' + d.id;
       const sm = mk('summary');
@@ -1037,6 +1045,19 @@ dash.draw('cards', (el) => {
       list.append(li);
     });
     card.append(head, reach, basis, stats, list);
+    if (extra.length) {
+      const fold = mk('button', 'cva-fold');
+      fold.type = 'button';
+      const label = (o) => { fold.textContent = o ? '▲ Contain the fallout' : `☢ +${extra.length} more doom`; fold.setAttribute('aria-expanded', String(o)); };
+      label(open);
+      fold.addEventListener('click', () => {
+        const o = !window.cvaState.open.has(p.group);
+        if (o) window.cvaState.open.add(p.group); else window.cvaState.open.delete(p.group);
+        extra.forEach((li) => { li.hidden = !o; });
+        label(o);
+      });
+      card.append(fold);
+    }
     return card;
   }));
 });
@@ -1130,6 +1151,7 @@ dash.draw('counter', (el) => {
     if (!rows.length) return;
     const pick = rows[Math.floor(Math.random() * rows.length)];
     window.cvaState.all = true;
+    window.cvaState.open.add(pick.group);
     dash.draw('cards');
     const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     setTimeout(() => {
