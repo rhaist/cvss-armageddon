@@ -387,12 +387,12 @@ html,body{margin:0;background:#050505;color:#e9f2dd}
   </section>
 
   <section class="cva-sec" id="hall">
-    <h2 class="cva-h2" style="font-size:20px;color:var(--tox)">Hall of doom, ranked by blast radius <span class="cva-new cva-blink">NEW!</span></h2>
-    <p class="cva-sub">Every product with a CVSS ≥ 9.0 published in this window, ranked by how many systems could be running it (☢ = under ~1k deployments, ☢☢☢☢☢ = millions), then by worst score. Unrated products sit at the bottom, by score. A <span class="cva-conf measured">measured</span> tag means a published install or exposure count; <span class="cva-conf">estimated</span> means an order-of-magnitude guess. Open a CVE for details. The verdicts are jokes; the scores are not.</p>
+    <h2 class="cva-h2" style="font-size:20px;color:var(--tox)">Hall of doom, ranked by blast radius × exploitation <span class="cva-new cva-blink">NEW!</span></h2>
+    <p class="cva-sub">Every product with a CVSS ≥ 9.0 published in this window, ranked by how many systems could be running it (☢ = under ~1k deployments, ☢☢☢☢☢ = millions) combined with how reliably it can be exploited (exploited in the wild, public PoC, automatable), then by worst score. Unrated products sit at the bottom, by score. A <span class="cva-conf measured">measured</span> tag means a published install or exposure count; <span class="cva-conf">estimated</span> means an order-of-magnitude guess. Open a CVE for details. The verdicts are jokes; the scores are not.</p>
     <div class="cva-ctl">
       <select class="dash-select" id="cva-sort" aria-label="Rank by">
-        <option value="blast">Rank: blast radius</option>
         <option value="reliable">Rank: blast × exploitation</option>
+        <option value="blast">Rank: blast radius</option>
         <option value="score">Rank: worst score</option>
       </select>
       <input type="search" id="cva-q" placeholder="grep the apocalypse… (vendor, product, CWE, text)" aria-label="Search critical CVEs">
@@ -845,7 +845,7 @@ window.cvaFiltered = () => {
 };
 dash.draw('shown', (el) => { const f = cvaFiltered(); el.textContent = f ? String(f.length) : '—'; });
 
-window.cvaState.sort = 'blast';
+window.cvaState.sort = 'reliable';
 window.cvaState.all = false;
 document.querySelectorAll('#cva-sort').forEach((s) => s.addEventListener('change', () => { window.cvaState.sort = s.value; dash.draw('cards'); }));
 document.querySelectorAll('#cva-more').forEach((b) => b.addEventListener('click', () => { window.cvaState.all = true; dash.draw('cards'); }));

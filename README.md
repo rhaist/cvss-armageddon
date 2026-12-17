@@ -1,6 +1,6 @@
 # ☢ CVSS Armageddon
 
-A deliberately silly, GeoCities-flavoured dashboard of every **CVSS ≥ 9.0** CVE published in the last 7 or 14 days, ranked by **blast radius**: roughly how many systems out there could be running the affected product.
+A deliberately silly, GeoCities-flavoured dashboard of every **CVSS ≥ 9.0** CVE published in the last 7 or 14 days, ranked by **blast radius × exploitation**: roughly how many systems out there could be running the affected product, combined with how reliably the bug can be exploited (CISA KEV and SSVC from the CVE record).
 
 Live page: GitHub Pages for this repo (Settings → Pages → Deploy from branch `main`, folder `/`).
 
@@ -19,7 +19,7 @@ Live page: GitHub Pages for this repo (Settings → Pages → Deploy from branch
 - A snapshot, refreshed nightly; the page shows the snapshot time.
 - Scores are the highest CVSS in each record (CNA or CISA ADP) and mix CVSS 3.1 and 4.0.
 - Blast radius measures how many systems might run a product, not how many are vulnerable. Many of these bugs need a specific configuration.
-- Not a measure of exploitation. Check CISA KEV and the vendor advisory.
+- Exploitation evidence is CISA's SSVC/KEV enrichment at snapshot time. No evidence is not proof of safety; check the vendor advisory.
 - The jokes are jokes. The scores are not.
 
 ## Refreshing
