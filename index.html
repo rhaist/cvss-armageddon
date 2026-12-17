@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Relief&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@700&display=swap">
+<!-- 98.css (MIT, jdan/98.css) styles every button and input on the page, so it only switches on in Windows 98 mode. -->
+<link id="css98" rel="stylesheet" href="https://unpkg.com/98.css@0.1.21/dist/98.css" integrity="sha384-15ft94Qa+wtquckGuqoUZVwmRnPrMFakV20jxURH5clORpGUeXAbhNK5x6aVebrD" crossorigin="anonymous" media="not all">
 <style>
 html,body{margin:0;background:#050505;color:#e9f2dd}
 #dash-root{max-width:1280px;margin:0 auto;padding:12px}
@@ -136,7 +138,8 @@ html,body{margin:0;background:#050505;color:#e9f2dd}
 .cva-ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 14px;font-size:13px}
 .cva-ctl input[type=search]{font:inherit;font-size:13px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0a0d08;color:var(--fg);flex:1 1 200px;min-width:0}
 .cva-ctl .dash-select{background-color:#0a0d08;color:var(--fg);border:1px solid var(--line);font:inherit;font-size:13px;max-width:100%}
-.cva-ctl label{display:flex;gap:6px;align-items:center;color:var(--mut);cursor:pointer}
+.cva-ctl .cva-chk{display:flex;gap:6px;align-items:center;color:var(--mut)}
+.cva-ctl label{cursor:pointer}
 .cva-count{color:var(--mut);font-size:12px;margin-left:auto}
 .cva-doom{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;min-height:200px}
 .cva-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
@@ -231,8 +234,8 @@ html,body{margin:0;background:#050505;color:#e9f2dd}
 .cva.geo .cva-prod.t4{border-left-color:#ff6600}
 .cva.geo .cva-prod.t3{border-left-color:#ffff00}
 .cva.geo .cva-prod.t2{border-left-color:#00ff00}
-.cva.geo .cva-card > .cva-h2{display:flex;justify-content:space-between;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;text-decoration:none;margin:-14px -14px 10px;padding:3px 6px;font:bold 13px Tahoma,"MS Sans Serif",Arial,sans-serif}
-.cva.geo .cva-card > .cva-h2::after{content:"_ \25A1 \00D7";letter-spacing:5px;font-weight:bold}
+.cva.geo .cva-card > .cva-h2,.cva.w98 .cva-card > .cva-h2{display:flex;justify-content:space-between;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;text-decoration:none;margin:-14px -14px 10px;padding:3px 6px;font:bold 13px Tahoma,"MS Sans Serif",Arial,sans-serif}
+.cva.geo .cva-card > .cva-h2::after,.cva.w98 .cva-card > .cva-h2::after{content:"_ \25A1 \00D7";letter-spacing:5px;font-weight:bold}
 .cva.geo .cva-tile .l{font-family:Arial,sans-serif;color:#00ffff}
 .cva.geo .cva-tile .n{font-family:"Courier New",monospace;color:#00ff00;text-shadow:0 0 6px #00ff00}
 .cva.geo .cva-tile.hot .n{color:#ff00ff;text-shadow:0 0 6px #ff00ff}
@@ -297,6 +300,36 @@ html,body{margin:0;background:#050505;color:#e9f2dd}
 .cva.geo .cva-xmas-small{color:#ccffcc}
 @media (prefers-reduced-motion:no-preference){ .cva.geo .cva-xmas{animation:cvaLights 1.2s steps(2) infinite} }
 @keyframes cvaLights{50%{border-color:#00ff00}}
+/* ---------- Windows 98 mode (98.css) ---------- */
+.cva-w98-bar{display:none}
+html:has(.cva.w98),html:has(.cva.w98) body{background:#008080}
+.cva.w98{--bg:silver;--panel:silver;--line:grey;--fg:#000;--mut:#333;--tox:navy;--haz:#800000;--hot:#c00000;--red:#f00;
+  border-radius:0;background:silver;color:#000;padding:3px 16px 16px;font-family:"Pixelated MS Sans Serif",Arial,sans-serif;font-size:12px;
+  box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #dfdfdf,inset -2px -2px grey,inset 2px 2px #fff}
+.cva.w98 .cva-w98-bar{display:flex;margin:0 -13px 14px}
+.cva.w98.panic .cva-w98-bar{background:linear-gradient(90deg,#800000,#f00)}
+.cva.w98 .cva-title{color:navy;text-shadow:none;font-family:Arial,sans-serif}
+.cva.w98 .cva-stripe{border-radius:0}
+.cva.w98 .cva-card,.cva.w98 .cva-tile,.cva.w98 .cva-prod,.cva.w98 .cva-xmas{border:0;border-radius:0;background:silver;animation:none;
+  box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #dfdfdf,inset -2px -2px grey,inset 2px 2px #fff}
+.cva.w98 .cva-card > .cva-h2{font-family:"Pixelated MS Sans Serif",Arial,sans-serif;font-size:11px}
+.cva.w98 .cva-tile .n,.cva.w98 .cva-quip,.cva.w98 .cva-bar .trk{background:#fff;border:0;border-radius:0;box-shadow:inset -1px -1px #fff,inset 1px 1px grey,inset -2px -2px #dfdfdf,inset 2px 2px #0a0a0a}
+.cva.w98 .cva-tile .n{padding:4px 6px}
+.cva.w98 .cva-quip{background:#ffffe1;color:#000}
+.cva.w98 .cva-prod.t5 .cva-pname{color:navy;text-shadow:none}
+.cva.w98 .cva-btn{border:0;border-radius:0;background:silver;color:#222;text-shadow:none;font:11px "Pixelated MS Sans Serif",Arial,sans-serif;padding:0 12px;min-height:23px}
+.cva.w98 .cva-btn[aria-pressed="true"]{box-shadow:inset -1px -1px #fff,inset 1px 1px #0a0a0a,inset -2px -2px #dfdfdf,inset 2px 2px grey}
+.cva.w98 .dash-select,.cva.w98 .cva-ctl input[type=search],.cva.w98 .cva-xmas-cap input{border:0;border-radius:0;background-color:#fff;color:#222;font:11px "Pixelated MS Sans Serif",Arial,sans-serif;padding:3px 4px}
+.cva.w98 .dash-select{padding-right:32px}
+.cva.w98 .cva-tags span,.cva.w98 .cva-conf,.cva.w98 .cva-bar .fill{border-radius:0}
+.cva.w98 .cva-tip{background:#ffffe1;color:#000;border:1px solid #000;border-radius:0}
+/* d3 sets inline colours tuned for the dark themes; recolour them for silver */
+.cva.w98 .cva-chart text,.cva.w98 .cva-gauge text{fill:#222 !important}
+.cva.w98 .cva-gauge line{stroke:#000 !important}
+.cva.w98 .cva-gauge circle{fill:#000 !important}
+.cva.w98 .cva-gauge span{color:#c00000 !important}
+.cva.w98 .cva-gauge div div{color:#800000 !important}
+.cva.w98 .cva-public{color:#333}
 /* ---------- phones ---------- */
 @media (max-width:640px){
   .cva > header{display:flex;flex-direction:column}
@@ -309,7 +342,7 @@ html,body{margin:0;background:#050505;color:#e9f2dd}
   .cva-btn,.dash-select{min-height:44px}
   .cva-ctl input[type=search]{min-height:44px;flex-basis:100%}
   .cva-ctl label{min-height:44px}
-  .cva-ctl label input[type=checkbox]{width:22px;height:22px}
+  .cva-ctl .cva-chk input[type=checkbox]{width:22px;height:22px}
   .cva-count{margin-left:0}
   .cva-xmas-cap input{min-height:36px;width:8ch;font-size:16px}
   .cva-clist summary{padding:10px 0;min-height:44px;align-items:center}
@@ -328,6 +361,7 @@ html,body{margin:0;background:#050505;color:#e9f2dd}
 </style>
 
 <div class="cva geo" id="cva">
+  <div class="title-bar cva-w98-bar" aria-hidden="true"><div class="title-bar-text">☢ CVSS Armageddon - Microsoft Internet Explorer</div><div class="title-bar-controls"><button type="button" tabindex="-1" aria-label="Minimize"></button><button type="button" tabindex="-1" aria-label="Maximize"></button><button type="button" tabindex="-1" aria-label="Close"></button></div></div>
   <div class="cva-marquee" id="ticker" role="marquee" aria-label="Breaking news ticker"><span class="cva-marquee-track" data-draw="ticker">—</span></div>
   <header id="hero">
     <div class="cva-stripe"></div>
@@ -348,8 +382,8 @@ html,body{margin:0;background:#050505;color:#e9f2dd}
         <option value="14d">Last 14 days</option>
       </select>
       <button class="cva-btn" id="panic" type="button" aria-pressed="false">🚨 Panic button</button>
-      <button class="cva-btn cva-geo-only" id="cva-2026" type="button">🕰️ Back to 2026</button>
-      <button class="cva-btn cva-now-only" id="cva-1998" type="button">📼 Back to 1998</button>
+      <button class="cva-btn cva-geo-only" id="cva-w98" type="button">💾 Windows 98 mode</button>
+      <button class="cva-btn cva-now-only" id="cva-1998" type="button">🌐 GeoCities mode</button>
     </div>
   </header>
 
@@ -397,7 +431,7 @@ html,body{margin:0;background:#050505;color:#e9f2dd}
       </select>
       <input type="search" id="cva-q" placeholder="grep the apocalypse… (vendor, product, CWE, text)" aria-label="Search critical CVEs">
       <select class="dash-select" id="cva-vendor" data-draw="vendorsel" aria-label="Vendor"></select>
-      <label><input type="checkbox" id="cva-noauth"> No auth only</label>
+      <span class="cva-chk"><input type="checkbox" id="cva-noauth"><label for="cva-noauth">No auth only</label></span>
       <span class="cva-count">showing <span data-draw="shown">—</span> of <span data-draw="crit3">—</span></span>
     </div>
     <div class="cva-doom cva-prodlist" data-draw="cards"></div>
@@ -1077,11 +1111,12 @@ dash.draw('counter', (el) => {
 });
 (() => {
   const setGeo = (on) => {
-    document.querySelectorAll('#cva').forEach((w) => w.classList.toggle('geo', on));
+    document.querySelectorAll('#cva').forEach((w) => { w.classList.toggle('geo', on); w.classList.toggle('w98', !on); });
+    document.querySelectorAll('#css98').forEach((l) => { l.media = on ? 'not all' : 'all'; });
     try { localStorage.setItem('cva-geo', on ? '1' : '0'); } catch (e) { /* no storage, no memory, very 1998 */ }
   };
   try { if (localStorage.getItem('cva-geo') === '0') setGeo(false); } catch (e) { /* ignore */ }
-  document.querySelectorAll('#cva-2026').forEach((b) => b.addEventListener('click', () => setGeo(false)));
+  document.querySelectorAll('#cva-w98').forEach((b) => b.addEventListener('click', () => setGeo(false)));
   document.querySelectorAll('#cva-1998').forEach((b) => b.addEventListener('click', () => setGeo(true)));
   document.querySelectorAll('#cva-gb').forEach((b) => b.addEventListener('click', () => {
     const GB = ["📖 Guestbook closed for maintenance. The comment form accepted <script> tags. All of them.", "📖 Guestbook closed. Last entry: \"nice site!! check out my free crypto miner\".", "📖 Guestbook moved to the cloud. The cloud says it was never here.", "📖 Guestbook full. All 640 KB of it."];
