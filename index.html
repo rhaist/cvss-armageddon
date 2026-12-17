@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Relief&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@700&display=swap">
-<!-- 98.css (MIT, jdan/98.css) styles every button and input on the page, so it only switches on in Windows 98 mode. -->
+<!-- 98.css (MIT, jdan/98.css) styles every button and input on the page, so it only switches on in the 1995 look. -->
 <link id="css98" rel="stylesheet" href="https://unpkg.com/98.css@0.1.21/dist/98.css" integrity="sha384-15ft94Qa+wtquckGuqoUZVwmRnPrMFakV20jxURH5clORpGUeXAbhNK5x6aVebrD" crossorigin="anonymous" media="not all">
 <style>
 html,body{margin:0;background:#050505;color:#e9f2dd}
@@ -310,7 +310,7 @@ html,body{margin:0;background:#050505;color:#e9f2dd}
 .cva.geo .cva-dc-cap input{border-radius:0;border:2px inset #c0c0c0;background:#ffffff;color:#000000}
 @media (prefers-reduced-motion:no-preference){ .cva.geo .cva-dc{animation:cvaAlert 1.2s steps(2) infinite} }
 @keyframes cvaAlert{50%{border-color:#ffff00}}
-/* ---------- Windows 98 mode (98.css) ---------- */
+/* ---------- 1995 look (98.css) ---------- */
 .cva-w98-bar{display:none}
 html:has(.cva.w98),html:has(.cva.w98) body{background:#008080}
 .cva.w98{--bg:silver;--panel:silver;--line:grey;--fg:#000;--mut:#333;--tox:navy;--haz:#800000;--hot:#c00000;--red:#f00;
@@ -374,7 +374,7 @@ html:has(.cva.w98),html:has(.cva.w98) body{background:#008080}
 </style>
 
 <div class="cva geo" id="cva">
-  <div class="title-bar cva-w98-bar" aria-hidden="true"><div class="title-bar-text">☢ CVSS Armageddon - Microsoft Internet Explorer</div><div class="title-bar-controls"><button type="button" tabindex="-1" aria-label="Minimize"></button><button type="button" tabindex="-1" aria-label="Maximize"></button><button type="button" tabindex="-1" aria-label="Close"></button></div></div>
+  <div class="title-bar cva-w98-bar" aria-hidden="true"><div class="title-bar-text">☢ ARMAGEDN.HTM - Web Browser</div><div class="title-bar-controls"><button type="button" tabindex="-1" aria-label="Minimize"></button><button type="button" tabindex="-1" aria-label="Maximize"></button><button type="button" tabindex="-1" aria-label="Close"></button></div></div>
   <div class="cva-marquee" id="ticker" role="marquee" aria-label="Breaking news ticker"><span class="cva-marquee-track" data-draw="ticker">—</span></div>
   <header id="hero">
     <div class="cva-stripe"></div>
@@ -397,8 +397,8 @@ html:has(.cva.w98),html:has(.cva.w98) body{background:#008080}
         <option value="14d">Last 14 days</option>
       </select>
       <button class="cva-btn" id="panic" type="button" aria-pressed="false">🚨 Panic button</button>
-      <button class="cva-btn cva-geo-only" id="cva-w98" type="button">💾 Windows 98 mode</button>
-      <button class="cva-btn cva-now-only" id="cva-1998" type="button">🌐 GeoCities mode</button>
+      <button class="cva-btn cva-geo-only" id="cva-w98" type="button">💾 1995 mode</button>
+      <button class="cva-btn cva-now-only" id="cva-1998" type="button">📼 1998 mode</button>
     </div>
   </header>
 
@@ -1173,14 +1173,19 @@ dash.draw('counter', (el) => {
   el.textContent = s.status === 'ok' && s.data && s.data[0] ? String(s.data[0].total).padStart(6, '0') : '000000';
 });
 (() => {
-  const setGeo = (on) => {
+  // ?css=1998 (neon homepage) or ?css=1995 (grey desktop) picks the look for shared links; a click also saves it and puts it in the address bar.
+  const setGeo = (on, save) => {
     document.querySelectorAll('#cva').forEach((w) => { w.classList.toggle('geo', on); w.classList.toggle('w98', !on); });
     document.querySelectorAll('#css98').forEach((l) => { l.media = on ? 'not all' : 'all'; });
+    if (!save) return;
     try { localStorage.setItem('cva-geo', on ? '1' : '0'); } catch (e) { /* no storage, no memory, very 1998 */ }
+    try { const u = new URL(location.href); u.searchParams.set('css', on ? '1998' : '1995'); history.replaceState(history.state, '', u); } catch (e) { /* e.g. sandboxed preview */ }
   };
-  try { if (localStorage.getItem('cva-geo') === '0') setGeo(false); } catch (e) { /* ignore */ }
-  document.querySelectorAll('#cva-w98').forEach((b) => b.addEventListener('click', () => setGeo(false)));
-  document.querySelectorAll('#cva-1998').forEach((b) => b.addEventListener('click', () => setGeo(true)));
+  const fromUrl = new URLSearchParams(location.search).get('css');
+  if (fromUrl === '1995' || fromUrl === '1998') setGeo(fromUrl === '1998', false);
+  else try { if (localStorage.getItem('cva-geo') === '0') setGeo(false, false); } catch (e) { /* ignore */ }
+  document.querySelectorAll('#cva-w98').forEach((b) => b.addEventListener('click', () => setGeo(false, true)));
+  document.querySelectorAll('#cva-1998').forEach((b) => b.addEventListener('click', () => setGeo(true, true)));
   document.querySelectorAll('#cva-gb').forEach((b) => b.addEventListener('click', () => {
     const GB = ["📖 Guestbook closed for maintenance. The comment form accepted <script> tags. All of them.", "📖 Guestbook closed. Last entry: \"nice site!! check out my free crypto miner\".", "📖 Guestbook moved to the cloud. The cloud says it was never here.", "📖 Guestbook full. All 640 KB of it."];
     document.querySelectorAll('#gb-msg').forEach((p) => {

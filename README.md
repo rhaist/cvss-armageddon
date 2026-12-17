@@ -1,12 +1,14 @@
 # ☢ CVSS Armageddon
 
-A deliberately silly, GeoCities-flavoured dashboard of every **CVSS ≥ 9.0** CVE published in the last 7 or 14 days, ranked by **blast radius × exploitation**: roughly how many systems out there could be running the affected product, combined with how reliably the bug can be exploited (CISA KEV and SSVC from the CVE record).
+A deliberately silly, 1998-homepage-flavoured dashboard of every **CVSS ≥ 9.0** CVE published in the last 7 or 14 days, ranked by **blast radius × exploitation**: roughly how many systems out there could be running the affected product, combined with how reliably the bug can be exploited (CISA KEV and SSVC from the CVE record).
 
 Live page: GitHub Pages for this repo (Settings → Pages → Deploy from branch `main`, folder `/`).
 
+Two looks: 1998 (neon homepage, the default) and 1995 (grey desktop windows). Link to one with `?css=1998` or `?css=1995`; the switch button updates the address bar, so you can copy the link from there.
+
 ## What's in it
 
-- `index.html` – the whole page, no build step. Uses d3 v7 from cdnjs, and [98.css](https://github.com/jdan/98.css) (MIT) from unpkg for the Windows 98 mode, pinned with an integrity hash and only switched on in that mode.
+- `index.html` – the whole page, no build step. Uses d3 v7 from cdnjs, and [98.css](https://github.com/jdan/98.css) (MIT) from unpkg for the 1995 look, pinned with an integrity hash and only switched on in that mode.
 - `data/critical.json` – every CVE first published in the last 14 UTC days whose highest CVSS base score is ≥ 9.0, with a normalised product group.
 - `data/all_window.json` – every CVE published in the same window, with score, severity and publication time.
 - `data/blast.json` – blast-radius tier per product group (1 = under ~1k deployments, 5 = millions). About 20 tiers are backed by a published install or exposure count (linked in the file); about 140 are order-of-magnitude estimates; the rest are unrated.
